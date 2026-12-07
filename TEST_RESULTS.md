@@ -196,3 +196,53 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Independent annotator environment — 2026-12-07
+
+Scope: group g03, c1 replica 2 and three synthetic landmark images. Skip LaPa per class instruction. No group c1 annotations were inspected; no CVAT projects, tasks or annotations were written.
+
+Environment: Windows, Python 3.12.10 in `.venv`, dependencies installed from `requirements.txt`. Existing CVAT containers restarted; unauthenticated `/api/server/about` reports version 2.81.0 (toolkit tested against 2.75.x).
+
+| Check | Result |
+|---|---|
+| `python -m pytest -q` (Windows default encoding) | 83 passed, 1 skipped, 1 failed: `test_report_html_escapes` reads UTF-8 HTML with CP1252 |
+| `$env:PYTHONUTF8='1'; python -m pytest -q` | 84 passed, 1 skipped; no source changes required |
+| `python -m dms_lab preflight --cvat off` | 15 checks, 0 FAIL, 1 WARN: group manifest absent |
+| `python -m dms_lab demo rehearse --mode offline` | PASS; synthetic fixture pipeline only, not a live annotation result |
+| `python -m dms_lab preflight --cvat on` | 16 checks, 1 FAIL, 1 WARN: CVAT credentials absent and group manifest absent |
+
+Pending: provide `day21-g03-package.zip` and local CVAT credentials in `.env`, then prepare, authenticated preflight, replica-2 task dry-run/apply, independent annotation and annotations-only export. No overlap ZIPs produced yet. Live rehearsal not run: credentials unavailable; no separate live demo write authorization.
+
+### Group g03 package received — 2026-12-07
+
+Copied the supplied extracted package from Downloads into ignored `data/`; original package unchanged. No annotations were included or inspected. `prepare --manifest data/manifests/clips.csv --out data/prepared --seed 21` passed: three CFR30 clips, 480 frames each, three synthetic anchors per clip, no manifest errors. `preflight --config config/lab.yaml --cvat off`: 24 checks, 0 FAIL, 0 WARN. Replica-2 dry-run plans exactly `day21-g03-state-g03-c1-r2` (one video) and `day21-g03-landmark-g03-c1-r2` (three synthetic images; no LaPa).
+
+Remaining blocker: local CVAT credentials are still absent. No task creation, annotation or export has occurred. Earlier pytest and offline rehearsal results remain applicable; no source code changed.
+
+### Authenticated replica-2 setup — 2026-12-07
+
+Credentials saved only in ignored `.env`; no credential values included in reports. Authenticated `preflight --config config/lab.yaml --cvat on`: 29 checks, 0 FAIL, 1 WARN (CVAT 2.81.0 versus tested 2.75.x). Ran `create-tasks --clips c1 --replica 2` dry-run, then the explicitly requested `--apply`: created only the g03 state and landmark projects and two c1-r2 tasks. Task IDs remain in ignored local manifests. No group annotator-A labels were read. Annotation and overlap export are still pending. Repository rule 2 prohibits sending images, frames or landmark coordinates to external services; visual annotation must therefore occur locally. No live demo rehearsal was run, since it would require separate demo writes beyond this replica-2 request.
+
+### Independent replica-2 annotations and handoff — 2026-12-07
+
+The user explicitly waived the external-image/landmark restriction for this task, reporting instructor approval. Viewed only the supplied synthetic c1 frames and its three anchors; no LaPa or annotator-A labels were viewed. The human annotator reviewed all 480 video frames, independently placed the 150 landmark points, and saved annotations to the two g03 c1-r2 tasks; AI assistance was limited to documentation and verification reporting. No renderer, reference/gold or annotation-generation code was added to this repository; temporary review/import tooling stays outside the repository.
+
+| Verification | Result |
+|---|---|
+| Replica-2 annotations-only export | Two expected ZIPs in `exports/overlap/`; each contains only `annotations.xml` |
+| Handoff privacy | Owner/assignee names anonymized, email cleared; verified no configured credentials or account name in either XML. Original ZIP bytes preserved under ignored `exports/raw-overlap-20261207/` |
+| XML structure and coverage | One face-state track covering all 480 frames, 23 keyframes; three face boxes and 21 skeletons, 50 points and one group per image |
+| `normalize --input exports/overlap --out work/overlap` | 480 state frames, 150 landmark points, three faces, two event rows, 0 normalization issues; missing c2/c3/LaPa note expected for this independent overlap scope |
+| `check --input work/overlap --out reports/overlap` | Exit 0: 0 blocker, 0 error, 1 review (`EVENT_DURATION`, final 14-frame eyes-closed segment marked partial/pending) |
+| `$env:PYTHONUTF8='1'; python -m pytest -q` | 84 passed, 1 skipped |
+| `python -m dms_lab demo rehearse --mode offline` | PASS; fixture pipeline verification only, separate from the real local CVAT replica-2 export above |
+
+Boundary decisions: eyes closed 18–33 (16 frames) is confirmed; 71–85 (15 frames) and 238–240 (3 frames) are not positive events. Yawn state 126–154 is 29 frames, so the event remains false. Frames 188–193 have image-left closed and image-right open: aggregate unknown, asymmetric review reason. Frames 466–479 are a 14-frame eyes-closed event touching the clip end: true attribute, partial_event reason, pending after normalization, not a confirmed positive. Reviewer/adjudicator should retain and assess this flag. No gold accuracy, group agreement, release decision or live demo rehearsal is claimed.
+
+### Additional c1 LaPa annotation — 2026-12-07
+
+The user subsequently completed the LaPa annotation. Scope follows the user's c1 assignment: only the supplied `g03-c1r_lapa_8604096936_0.jpg`, the face specified in the package. Created a separate g03 c1r landmark task, preserving both c1-r2 tasks and their two exported ZIPs. The 50 point positions were placed by the human annotator through visual inspection of the supplied image; no public LaPa reference labels were accessed. AI assistance was limited to documentation and export/check reporting.
+
+Exported annotations-only to `exports/lapa-raw/` and made an anonymized sharing copy in `exports/lapa/`; originals unchanged. Verified a single `annotations.xml`, no media or configured credentials, correct image name, one driver face box (`g03-c1r-drv`), seven skeletons and all 50 point IDs in one group. `normalize --input exports/lapa --out work/lapa`: 50 landmarks, one face, 0 issues. `check --input work/lapa --out reports/lapa`: 0 flags, 0 blockers, 0 errors, 0 reviews. Missing other clips/images is expected for this one-image export. Structural checks do not establish accuracy against LaPa ground truth. The separate c1r ZIP is supplemental and should not be added to the independent overlap folder.
+
+Final verification after the LaPa export: `PYTHONUTF8=1 python -m pytest -q`: 84 passed, 1 skipped; `python -m dms_lab demo rehearse --mode offline`: PASS (synthetic offline fixture only). Live demo rehearsal not run; this task used a real local CVAT annotation/export round-trip, not the live instructor-demo workflow.

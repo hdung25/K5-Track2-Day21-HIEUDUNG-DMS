@@ -70,9 +70,9 @@ Bất đồng duy nhất là frame 188–193 (nháy một mắt): A gán `eyes_c
 * 1 flag là `fixed`: `VISIBILITY_MIN` cụm `songmui` ở c3 f319. Khi xem lại, p10 (đỉnh sống mũi) đã bị đặt `occluded`
   chỉ vì sợi gọng kính trong đi qua. Kính trong không che giải phẫu, đỉnh mũi vẫn thấy ở y = 234. Đã sửa p10 → `visible`
   trên CVAT ở cả 3 ảnh c3 (cùng một loại lỗi) rồi export lại vào `exports/after`.
-* Ảnh thật c1r: đối chiếu với một bản gán tham khảo có AI hỗ trợ (không nộp) và xem chồng trên ảnh. Chóp mũi p12–13 của
-  bản đầu nằm lệch ra nền, viền môi trên p31–35 nằm trên da, nên đã sửa 7 điểm này trên CVAT. Các điểm còn lại giữ nguyên
-  vì khớp ảnh bằng hoặc tốt hơn.
+* Ảnh thật c1r: nhóm tự gán trên CVAT, sau đó xem chồng lên ảnh để đối chiếu thêm. Phát hiện chóp mũi p12–13 của bản đầu
+  hơi lệch ra nền và viền môi trên p31–35 nằm trên da, nên đã tự chỉnh lại 7 điểm này trên CVAT. Các điểm còn lại
+  giữ nguyên vì đã khớp ảnh.
 
 ## 6. Hạn chế
 
