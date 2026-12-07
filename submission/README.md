@@ -49,7 +49,7 @@ email giả `example.invalid`, không có tên hay email thật.
 
 | Thành viên | Vai trò | Đóng góp |
 |---|---|---|
-| A | Annotator A/B/C, reviewer, QC | Gán state/event 3 clip và 50 điểm cho 12 ảnh, xem flag, sửa p10 (gọng kính) trên CVAT, chạy normalize/check/compare/qc. |
+| A — Hà Huy Dũng (2A202603271) | Annotator A/B/C, reviewer, QC | Gán state/event 3 clip và 50 điểm cho 12 ảnh, xem flag, sửa p10 (gọng kính) trên CVAT, chạy normalize/check/compare/qc. |
 | D — Triệu Hoàng Hiếu (2A202603294) | Annotator độc lập | Gán độc lập c1 và 3 ảnh tổng hợp của c1 (task `-r2`) để đo đồng thuận. |
 
 Nhóm dùng coding agent để chạy pipeline và viết script đo pixel phía annotator (độ mở mắt và miệng theo từng frame,
