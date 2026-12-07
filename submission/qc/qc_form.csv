@@ -1,0 +1,55 @@
+layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
+A,A1,g03-c1,,pass,,"check after: 0 SCHEMA_ENUM/MISSING_FIELD; 1 track face_state/clip, 480 frame",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A2,g03-c1,,pass,,"đo cao khe mắt theo pixel: mở 22px, half 13-14px, nhắm 6px (vạch mi); 17,34,70,86-87,237,241,345-364 = half",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A3,g03-c1,,n/a,,clip không có kính/khẩu trang,reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A4,g03-c1,,pass,,modality synthetic_rgb trong clips.csv,reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A5,g03-c1,,pass,,188-193 nháy một mắt -> eye=unknown + asymmetric + can_review; 466-479 partial_event + can_review,reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c1,,pass,,"normalize: 50 ID/ảnh, 7 cụm cùng group với face box; outside có x,y rỗng; check after 0 error",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c1,,pass,,"ảnh tổng hợp: điểm đặt theo đường nét (kiểm overlay, sai khác <=2.5px trên frame chính diện); mắt nhắm mi trên/dưới trùng nhau",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c1,,pass,,"role=driver, face_uid=<clip>-drv (ảnh thật <clip>r-drv, đúng mặt có tâm gần điểm trong README nhóm); permission_ref có trong clips.csv",reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B1,g03-c1,,pass,,check after: 0 EVENT_RANGE,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B2,g03-c1,,pass,,18-33 = 16 frame -> eyes_closed true; 71-85 = 15 frame -> false; yawn 126-154 = 29 frame -> false,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B3,g03-c1,,pass,,"true tại start, false tại end+1 (keyframe), events.csv khớp start/end tính tay",reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B4,g03-c1,,pass,,events.csv after: c1 eyes_closed 18-33 + pending 466-479; c2 phone 99-128; c3 yawn 55-84 + pending 472-479,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B5,g03-c1,,pass,,0 EVENT_OVERLAP; đã Save trên CVAT trước khi export,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B6,g03-c1,,pass,,"unknown.csv: outside c2 53-63; yawn_event unknown dưới khẩu trang; eyes_closed_event unknown dưới tay/kính râm; partial ở biên cuối -> pending; phân xử c1 188-193 (nháy một mắt): eyes_closed_event=false (A) thay vì unknown (D) vì hai mắt đều quan sát được, một mắt mở",reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B7,g03-c1,,pass,,normalize ghi source_export_sha256 + guideline dms-lab-v1.1; check after 0 EVENT_STATE_CONFLICT,reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c1r,,pass,,"normalize: 50 ID/ảnh, 7 cụm cùng group với face box; outside có x,y rỗng; check after 0 error",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c1r,,pass,,"ảnh thật mặt nghiêng, gán tay trên lưới; đối chiếu bản AI-assisted -> sửa chóp mũi p12-13 và viền môi trên p31-35 (7 điểm) trên CVAT",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c1r,,pass,,"role=driver, face_uid=<clip>-drv (ảnh thật <clip>r-drv, đúng mặt có tâm gần điểm trong README nhóm); permission_ref có trong clips.csv",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A1,g03-c2,,pass,,"check after: 0 SCHEMA_ENUM/MISSING_FIELD; 1 track face_state/clip, 480 frame",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A2,g03-c2,,pass,,"blink 350-358: 350-351 half, 352-356 closed, 357-358 half",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A3,g03-c2,,pass,,"điện thoại 10-29 có trong khung nhưng mắt nhìn đường -> gaze=road, phone_event=false",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A4,g03-c2,,pass,,"modality simulated_gray, không ghi NIR",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A5,g03-c2,,pass,,"53-63 tài xế rời khung -> track outside (unknown.csv), không kéo nhãn qua",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c2,,pass,,"normalize: 50 ID/ảnh, 7 cụm cùng group với face box; outside có x,y rỗng; check after 0 error",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c2,,pass,,"f00120/f00216 cúi đầu, f00261 quay trái: trích theo pixel từng cụm, kiểm overlay",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c2,,pass,,"role=driver, face_uid=<clip>-drv (ảnh thật <clip>r-drv, đúng mặt có tâm gần điểm trong README nhóm); permission_ref có trong clips.csv",reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B1,g03-c2,,pass,,check after: 0 EVENT_RANGE,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B2,g03-c2,,pass,,phone 99-128 = 30 frame -> true,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B3,g03-c2,,pass,,"true tại start, false tại end+1 (keyframe), events.csv khớp start/end tính tay",reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B4,g03-c2,,pass,,events.csv after: c1 eyes_closed 18-33 + pending 466-479; c2 phone 99-128; c3 yawn 55-84 + pending 472-479,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B5,g03-c2,,pass,,0 EVENT_OVERLAP; đã Save trên CVAT trước khi export,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B6,g03-c2,,pass,,unknown.csv: outside c2 53-63; yawn_event unknown dưới khẩu trang; eyes_closed_event unknown dưới tay/kính râm; partial ở biên cuối -> pending,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B7,g03-c2,,pass,,normalize ghi source_export_sha256 + guideline dms-lab-v1.1; check after 0 EVENT_STATE_CONFLICT,reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c2r,,pass,,"normalize: 50 ID/ảnh, 7 cụm cùng group với face box; outside có x,y rỗng; check after 0 error",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c2r,,pass,,"ảnh thật kính râm: mắt/lông mày occluded + sunglasses (ước lượng, thấy mờ qua tròng khi tăng tương phản)",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c2r,,pass,,"role=driver, face_uid=<clip>-drv (ảnh thật <clip>r-drv, đúng mặt có tâm gần điểm trong README nhóm); permission_ref có trong clips.csv",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A1,g03-c3,,pass,,"check after: 0 SCHEMA_ENUM/MISSING_FIELD; 1 track face_state/clip, 480 frame",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A2,g03-c3,,pass,,"124 half, 125-139 closed, 140-141 half; 472-479 closed",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A3,g03-c3,,pass,,"kính thường không coi là che (mắt open); kính râm 228-254 -> eye occluded + occlusion + eyes_closed_event unknown; khẩu trang 296-329, 360-394 -> mouth occluded + yawn_event unknown",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A4,g03-c3,,pass,,modality synthetic_rgb,reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A5,g03-c3,,pass,,21-29 mờ -> review_reason=blur + can_review; tay/kính râm/khẩu trang -> occlusion; 472-479 partial_event,reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c3,,pass,VISIBILITY_MIN-b98db3ae34,"đã sửa p10 (gọng kính trong) occluded->visible ở 3 ảnh; p12-13 occluded + mask, môi outside + mask, mắt sau kính râm outside + sunglasses, mắt sau tay occluded + hand",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c3,,pass,,vị trí theo nét vẽ; điểm occluded ước lượng theo đối xứng,reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c3,,pass,,"role=driver, face_uid=<clip>-drv (ảnh thật <clip>r-drv, đúng mặt có tâm gần điểm trong README nhóm); permission_ref có trong clips.csv",reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B1,g03-c3,,pass,,check after: 0 EVENT_RANGE,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B2,g03-c3,,pass,,yawn 55-84 = 30 frame -> true; nhắm 125-139 = 15 frame -> false,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B3,g03-c3,,pass,,"true tại start, false tại end+1 (keyframe), events.csv khớp start/end tính tay",reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B4,g03-c3,,pass,,events.csv after: c1 eyes_closed 18-33 + pending 466-479; c2 phone 99-128; c3 yawn 55-84 + pending 472-479,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B5,g03-c3,,pass,,0 EVENT_OVERLAP; đã Save trên CVAT trước khi export,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B6,g03-c3,,pass,,unknown.csv: outside c2 53-63; yawn_event unknown dưới khẩu trang; eyes_closed_event unknown dưới tay/kính râm; partial ở biên cuối -> pending,reviewer-D,2026-12-07,1cd8a9d3deb2
+B,B7,g03-c3,,pass,,normalize ghi source_export_sha256 + guideline dms-lab-v1.1; check after 0 EVENT_STATE_CONFLICT,reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c3r,,pass,,"normalize: 50 ID/ảnh, 7 cụm cùng group với face box; outside có x,y rỗng; check after 0 error",reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c3r,,pass,,ảnh thật há miệng cười: môi trong theo mép răng/lưỡi,reviewer-D,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c3r,,pass,,"role=driver, face_uid=<clip>-drv (ảnh thật <clip>r-drv, đúng mặt có tâm gần điểm trong README nhóm); permission_ref có trong clips.csv",reviewer-D,2026-12-07,1cd8a9d3deb2

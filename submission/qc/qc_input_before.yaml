@@ -1,0 +1,9 @@
+﻿# Lần 1 (exports/before): 10 điểm landmark lỗi đã xác nhận = p10 đặt occluded sai (gọng kính trong) ở 3 ảnh c3
+# + 7 điểm vị trí sai ở ảnh thật c1r (chóp mũi p12-13, viền môi trên p31-35).
+layers:
+  - {name: A_state_frames, sample_n: 1429, confirmed_errors: 0}
+  - {name: A_landmark_points, sample_n: 600, confirmed_errors: 10}
+  - {name: B_events, sample_n: 5, confirmed_errors: 0, critical_unresolved: 0}
+permission_ok: true
+reference_ok: true        # c1 đã gán độc lập (-r2) và phân xử (qc/agreement.json)
+review_complete: true
