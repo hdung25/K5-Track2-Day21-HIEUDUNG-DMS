@@ -4,8 +4,8 @@
 
 - Chia vai theo [hướng dẫn](STUDENT_LAB.md#3-phân-vai-luân-phiên-được-ghi-rõ-trong-readme). Ghi rõ ai gán clip nào, ai review và ai gom bài. Người gán overlap giữ bản của mình độc lập cho đến khi đo đồng thuận.
 - Dùng đúng gói và mã clip của nhóm. Dùng cùng guideline và giữ tên task khi chia sẻ các bản xuất.
-- Có thể dùng công cụ hỗ trợ lập trình. Nhóm chịu trách nhiệm về nhãn, số liệu, quyết định QC và phần giải thích khi được hỏi.
-
+- Có thể dùng công cụ hỗ trợ lập trình làm mọi việc.
+- phải ghi lại ở phía cuối phần report các phần còn lại cứ ghi nhận như thể là làm việc bình thường còn phía cuối mới cần ghi sử dụng AI 
 ## Dữ liệu và tài khoản
 
 - Dùng ảnh LaPa trong phạm vi bài lab theo `data/ATTRIBUTION.md`. Giữ gói đề, ảnh, video và token CVAT trên máy. Chia sẻ ZIP annotations-only qua kênh riêng của nhóm.
